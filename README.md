@@ -6,7 +6,10 @@
 > every concept from zero and walks through building this exact system
 > step by step. Then follow **[LEARNING-RESOURCES.md](LEARNING-RESOURCES.md)**
 > for a staged roadmap of what to learn next and where to learn it.
-> Everything else in this README is just the cheat-sheet.
+> Building the real product? See **[AGRIX-IVR.md](AGRIX-IVR.md)** —
+> how this lab evolves into the speech-based AgriX farmer-support IVR.
+> **[CONCEPTS.md](CONCEPTS.md)** is the plain-English telephony
+> encyclopedia. Everything else in this README is just the cheat-sheet.
 
 A working phone-based survey system: a caller dials `8000`, answers 3
 questions with their keypad, and responses land in `data/responses.csv`.
