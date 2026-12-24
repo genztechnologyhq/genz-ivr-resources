@@ -372,7 +372,7 @@ instead of a reachable one → one-way audio or silence. **This is the
 Two ways:
 
 1. **RFC 4733 / telephone-event** — special RTP packets (payload type
-   101). What modern phones and our `test_call.py` use. Clean.
+   101). What modern phones and our `test_call.ts` use. Clean.
 2. **In-band audio** — actual beep frequencies mixed into the audio
    stream (697Hz+1209Hz = "1"). Old modem style; `mod_spandsp`
    detects it.
@@ -428,7 +428,7 @@ This is the single best hour of the whole roadmap:
 sudo tcpdump -i lo -w /tmp/call.pcap udp port 5060 or udp portrange 16384-16484
 
 # terminal 2 — place the call
-cd genz-ivr && python3 scripts/test_call.py 8000
+cd genz-ivr && npm install && npm run test:call -- 8000
 
 # open /tmp/call.pcap in Wireshark
 ```
@@ -672,9 +672,9 @@ docker exec -it genz-freeswitch fs_cli   # interactive
 docker exec genz-freeswitch fs_cli -x "reloadxml"   # ★ after edits
 
 # test calls
-python3 scripts/test_call.py 8000    # IVR survey
-python3 scripts/test_call.py 9999    # echo
-python3 scripts/test_call.py 100     # tone
+npm run test:call -- 8000    # IVR survey
+npm run test:call -- 9999    # echo
+npm run test:call -- 100     # tone
 
 # results + logs
 cat data/responses.csv

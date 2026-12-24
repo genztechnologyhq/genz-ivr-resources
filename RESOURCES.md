@@ -60,7 +60,7 @@ Legend: 🆓 completely free · 💰 free tier / paid certificate · 📖 docs/r
 | **unixdroid Wireshark tutorial** — https://unixdroid.com/courses/wireshark-tutorial-basic-to-advanced 🆓 | Free course | Basic→advanced: filters, streams, stats, tshark, TLS decryption, spotting suspicious traffic. |
 | **tcpdump man page / cheat sheets** — `man tcpdump` 📖 | Reference | For headless servers — capture on the docker host when Wireshark isn't handy. |
 
-**Do this exercise:** capture `python3 scripts/test_call.py 8000` in
+**Do this exercise:** capture `npm run test:call -- 8000` in
 Wireshark (filter `sip or rtp`), then do it again with `--direct`.
 Diff the two. That's a master's-level lesson in what a proxy does.
 
@@ -121,7 +121,7 @@ Most have free previews on Packt/Safari — read the IVR chapters first.
 
 1. **TUTORIAL.md** (this repo) — build genz-ivr
 2. **sip.nanthakumar.com** — the SIP course
-3. **Wireshark your own test_call.py** — the packet exercise
+3. **Wireshark your own test_call.ts** — the packet exercise
 4. **developer.signalwire.com/freeswitch** — official docs as reference
 5. **LEARNING-RESOURCES.md Part E exercises** — break things on purpose
 

@@ -1,0 +1,12 @@
+{
+  "name": "genz-ivr",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Q&A IVR lab on FreeSWITCH + Kamailio",
+  "scripts": {
+    "test:call": "tsx scripts/test_call.ts"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.2"
+  }
+}

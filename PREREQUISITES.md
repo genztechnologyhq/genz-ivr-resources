@@ -130,7 +130,7 @@ in VoIP.
 Almost every networked system has two roles:
 
 - **Client** — the one who *starts* the conversation. Your browser,
-  your softphone app, `curl`, `test_call.py`.
+  your softphone app, `curl`, `test_call.ts`.
 - **Server** — the one who *listens* and responds. FreeSWITCH,
   Kamailio, a web API, a database.
 
@@ -142,8 +142,8 @@ FreeSWITCH acts as a server (listening for calls) but also as a
 client (it sends RTP packets to the caller's IP, it can originate
 outbound calls, it can POST to your backend).
 
-**Check yourself:** in `python3 scripts/test_call.py 8000`, which
-program is the client and which is the server? (test_call.py is the
+**Check yourself:** in `npm run test:call -- 8000`, which
+program is the client and which is the server? (test_call.ts is the
 client — it *starts* the call. FreeSWITCH/Kamailio are servers —
 they *answer* it.)
 

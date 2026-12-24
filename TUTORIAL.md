@@ -87,7 +87,8 @@ You need three things installed:
 ```bash
 docker --version          # Docker itself
 docker compose version    # the compose plugin
-python3 --version         # for the test script
+node --version            # for the test script (>=18)
+npm install                 # one-time: installs tsx
 ffmpeg -version           # for generating placeholder sounds
 ```
 
@@ -151,10 +152,11 @@ means it's listening for calls on port 5080.
 ### Step 6: Place your first call — no phone required
 
 ```bash
-python3 scripts/test_call.py 8000
+npm run test:call -- 8000
 ```
 
-This script is a **fake phone written in Python**. Watch what it does:
+This script is a **fake phone written in TypeScript** (run with
+`tsx`, no build step). Watch what it does:
 
 ```
 -> INVITE 8000 via Kamailio        ← sends the "call setup" message
@@ -180,8 +182,8 @@ Kamailio → FreeSWITCH → Lua script → answers written to a file.
 Try the other test extensions:
 
 ```bash
-python3 scripts/test_call.py 9999   # echo — you "hear" yourself
-python3 scripts/test_call.py 100    # plays a test tone
+npm run test:call -- 9999   # echo — you "hear" yourself
+npm run test:call -- 100    # plays a test tone
 ```
 
 ### Step 7: (Optional) use a real phone app
@@ -384,7 +386,7 @@ FreeSWITCH is designed for *live* tweaking. The loop:
 ```
 1. edit a file (dialplan XML, Lua script, sofia profile)
 2. docker exec genz-freeswitch fs_cli -x "reloadxml"
-3. python3 scripts/test_call.py 8000
+3. npm run test:call -- 8000
 4. check data/responses.csv and the logs
 5. repeat — no restarts, ever
 ```
@@ -419,9 +421,9 @@ docker exec -it genz-freeswitch fs_cli     # interactive shell
 Inside, try: `status`, `sofia status`, `show calls`, `help`.
 `reloadxml` is the one you'll use constantly.
 
-### `test_call.py` — worth 10 minutes of reading
+### `test_call.ts` — worth 10 minutes of reading
 
-It's a ~200-line SIP phone. The interesting bits:
+It's a ~250-line SIP phone. The interesting bits:
 
 - It crafts a raw SIP `INVITE` with an SDP body describing its audio
   capabilities (codec PCMU, port 40000, understands DTMF on payload
@@ -522,7 +524,7 @@ the call's UUID — that's how you trace one call through a busy system.
 | Call connects, total silence | RTP path broken | ports `16384-16484/udp` published? `FS_EXT_IP` correct? |
 | Audio one-way only | same — media path | same checks; FS log shows `Auto Changing audio port` when RTP arrives |
 | Keypresses ignored | no `RECV DTMF` in log | phone must send RFC2833 DTMF (all softphones do by default) |
-| `var=` empty in `IVR ask` log | digits arrived outside the listen window | timing — use a softphone or adjust `test_call.py` waits |
+| `var=` empty in `IVR ask` log | digits arrived outside the listen window | timing — use a softphone or adjust `test_call.ts` waits |
 | Lua error, call drops | script bug | `IVR ask` log lines + `freeswitch.log` show the Lua error |
 | `responses.csv` missing | call ended before completion | check `session:ready()` logic; look for `could not open` errors |
 | Kamailio can't reach FS | FS container down | `docker compose ps` — FS must be `Up` |
@@ -595,9 +597,9 @@ docker exec -it genz-freeswitch fs_cli          # interactive
 docker exec genz-freeswitch fs_cli -x "reloadxml"   # ★ after every edit
 
 # test calls
-python3 scripts/test_call.py 8000    # the IVR
-python3 scripts/test_call.py 9999    # echo
-python3 scripts/test_call.py 100     # tone
+npm run test:call -- 8000    # the IVR
+npm run test:call -- 9999    # echo
+npm run test:call -- 100     # tone
 
 # results + logs
 cat data/responses.csv

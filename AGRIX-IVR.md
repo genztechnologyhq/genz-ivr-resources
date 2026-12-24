@@ -300,7 +300,7 @@ originate sofia/gateway/sip-trunk/+2519XXXXXXXX &playback(agrix/am/answer_123.wa
 
 FreeSWITCH calls the farmer, plays the expert's answer (pre-recorded
 TTS or a template), hangs up. This is the `originate` ESL/API command
-— the same family as our `test_call.py` INVITE but server-initiated.
+— the same family as our `test_call.ts` INVITE but server-initiated.
 
 ### SMS
 
@@ -316,7 +316,7 @@ The lab proves the *pattern*; production needs all of these:
 
 | Gap | Lab state | AgriX needs |
 |---|---|---|
-| Real phone numbers | `127.0.0.1:5060`, python fake phone | SIP trunk from a carrier (global or Ethiopian provider) + real DID |
+| Real phone numbers | `127.0.0.1:5060`, TS fake phone | SIP trunk from a carrier (global or Ethiopian provider) + real DID |
 | Reachability | localhost only | Public IP / cloud VM, TLS on SIP (port 5061), firewall rules |
 | Recording storage | local `./data` volume | durable storage (S3/object store) + backup |
 | Concurrency | 1 call at a time tested | RTP port range sized for peak (hundreds of farmers) |
@@ -335,7 +335,7 @@ The lab proves the *pattern*; production needs all of these:
 **Sprint 1 — the call itself (telephony only)**
 - [ ] Add `agrix_ivr.lua` + `^3000$` extension to this repo
 - [ ] Record `welcome.wav`/`thankyou.wav` placeholders (English first)
-- [ ] `test_call.py`-style test or softphone → verify `.wav` lands in
+- [ ] `test_call.ts`-style test or softphone → verify `.wav` lands in
       `data/recordings/`
 - *Done when:* a test call produces a clean voice recording file.
 

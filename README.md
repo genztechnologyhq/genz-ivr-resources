@@ -32,7 +32,8 @@ from zero, then walks through building this exact system.
 
 ```bash
 docker compose up -d --build     # first build takes a few minutes
-python3 scripts/test_call.py 8000   # fake softphone: full survey, no hardware
+npm install                      # one-time: installs tsx (test script runner)
+npm run test:call -- 8000       # fake softphone: full survey, no hardware
 cat data/responses.csv           # -> 1001,1,1,1234
 ```
 
@@ -52,7 +53,7 @@ set `FS_EXT_IP=<your LAN IP>` in `.env` first.
 | `freeswitch/conf/sip_profiles/internal.xml` | FS SIP endpoint (port 5080, codecs, ACLs) |
 | `sounds/` | Prompt `.wav`s (mounted into FS) |
 | `scripts/gen-sounds.sh` | Regenerate placeholder prompts (ffmpeg flite) |
-| `scripts/test_call.py` | Python SIP phone for hardware-free testing |
+| `scripts/test_call.ts` | TypeScript SIP phone for hardware-free testing |
 | `data/` | `responses.csv` output |
 
 ## Daily commands

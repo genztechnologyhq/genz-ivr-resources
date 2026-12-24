@@ -163,7 +163,7 @@ This trips people up — there are TWO ways a "keypress" travels:
 
 1. **RFC 4733 / telephone-event** — DTMF sent as special RTP packets
    (payload type 101 in our setup). Clean, unambiguous, what every
-   modern softphone and our `test_call.py` uses.
+   modern softphone and our `test_call.ts` uses.
 2. **In-band audio** — the actual beep frequencies (697Hz + 1209Hz for
    "1") played into the audio stream, like old modems. FreeSWITCH can
    detect these too (`mod_spandsp` does the detection), but it's less
@@ -254,7 +254,7 @@ Port 8021 in our setup. A TCP protocol where external programs can:
 
 This is how real systems build "middleware" — a Node/Python app that
 listens to call events and controls calls programmatically. Our
-`test_call.py` doesn't use ESL (it's a SIP endpoint), but
+`test_call.ts` doesn't use ESL (it's a SIP endpoint), but
 `debo_backend`'s IVR app does — that's the production pattern.
 
 ### The hangup causes you'll see
@@ -376,8 +376,8 @@ exactly what we wrote.
 | SIP registration | `save("location")` + `usrloc` db_mode 0 |
 | Dialplan/extensions | `freeswitch/conf/dialplan/default/default.xml` |
 | IVR loop | `freeswitch/conf/scripts/ivr_qa.lua` |
-| SDP/codec negotiation | `sip_profiles/internal.xml` codec prefs; `test_call.py` SDP offer |
-| DTMF (RFC 4733) | `test_call.py` `dtmf_event()` — 10 packets per keypress |
+| SDP/codec negotiation | `sip_profiles/internal.xml` codec prefs; `test_call.ts` SDP offer |
+| DTMF (RFC 4733) | `test_call.ts` `dtmfEvent()` — 10 packets per keypress |
 | RTP/NAT handling | `ext-rtp-ip`, `local-network-acl`, `apply-nat-acl` in profile |
 | Channel variables | `answer_q1` etc. — set by `play_and_get_digits`, read by `getVariable` |
 | ESL | port 8021 published in compose; `event_socket.conf.xml` |
