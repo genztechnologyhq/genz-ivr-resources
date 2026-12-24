@@ -1,0 +1,57 @@
+# genz-ivr — Q&A IVR on FreeSWITCH + Kamailio
+
+> **Learning resource:** this repo doubles as a hands-on tutorial for
+> the team. If you've never heard of SIP, RTP, IVR, FreeSWITCH, or
+> Kamailio — start with **[TUTORIAL.md](TUTORIAL.md)**. It explains
+> every concept from zero and walks through building this exact system
+> step by step. Everything else in this README is just the cheat-sheet.
+
+A working phone-based survey system: a caller dials `8000`, answers 3
+questions with their keypad, and responses land in `data/responses.csv`.
+
+```
+softphone ──SIP──> genz-kamailio :5060 ──SIP──> genz-freeswitch :5080
+                     (registrar +         (dialplan -> Lua script
+                      proxy)               -> prompts + DTMF collection)
+```
+
+**📖 For learning: read [TUTORIAL.md](TUTORIAL.md) first.** It's a
+ground-up guide that explains SIP, RTP, IVR, FreeSWITCH, and Kamailio
+from zero, then walks through building this exact system.
+
+## Quick start
+
+```bash
+docker compose up -d --build     # first build takes a few minutes
+python3 scripts/test_call.py 8000   # fake softphone: full survey, no hardware
+cat data/responses.csv           # -> 1001,1,1,1234
+```
+
+### Real softphone
+
+Point Zoiper / Linphone / MicroSIP at `127.0.0.1:5060` (UDP, any
+username/password) and dial `8000`. For a phone on another LAN device,
+set `FS_EXT_IP=<your LAN IP>` in `.env` first.
+
+## Layout
+
+| Path | What |
+|---|---|
+| `kamailio/kamailio.cfg` | SIP registrar + proxy → `freeswitch:5080` |
+| `freeswitch/conf/dialplan/` | Extensions: `8000` IVR · `9999` echo · `100` tone |
+| `freeswitch/conf/scripts/ivr_qa.lua` | The 3-question survey logic |
+| `freeswitch/conf/sip_profiles/internal.xml` | FS SIP endpoint (port 5080, codecs, ACLs) |
+| `sounds/` | Prompt `.wav`s (mounted into FS) |
+| `scripts/gen-sounds.sh` | Regenerate placeholder prompts (ffmpeg flite) |
+| `scripts/test_call.py` | Python SIP phone for hardware-free testing |
+| `data/` | `responses.csv` output |
+
+## Daily commands
+
+```bash
+docker compose up -d --build   # start
+docker compose down            # stop
+docker compose logs -f         # live logs
+docker exec -it genz-freeswitch fs_cli   # FS remote CLI
+docker exec genz-freeswitch fs_cli -x "reloadxml"   # reload after edits
+```
