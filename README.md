@@ -9,7 +9,9 @@
 > Building the real product? See **[AGRIX-IVR.md](AGRIX-IVR.md)** —
 > how this lab evolves into the speech-based AgriX farmer-support IVR.
 > **[CONCEPTS.md](CONCEPTS.md)** is the plain-English telephony
-> encyclopedia. Everything else in this README is just the cheat-sheet.
+> encyclopedia, and **[RESOURCES.md](RESOURCES.md)** is a curated list of
+> the best external courses, docs, videos, and forums. Everything else in
+> this README is just the cheat-sheet.
 
 A working phone-based survey system: a caller dials `8000`, answers 3
 questions with their keypad, and responses land in `data/responses.csv`.

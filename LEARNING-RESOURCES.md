@@ -618,6 +618,6 @@ cat data/responses.csv
 docker exec genz-freeswitch tail -f /var/log/freeswitch/freeswitch.log
 ```
 
-**The three docs:** `TUTORIAL.md` = build it · `CONCEPTS.md` =
-understand the words · `AGRIX-IVR.md` = build the real product.
-This file = the path between them.
+**The docs:** `TUTORIAL.md` = build it · `CONCEPTS.md` = understand the
+words · `AGRIX-IVR.md` = build the real product · `RESOURCES.md` = the
+curated external link shelf · this file = the path between them.
