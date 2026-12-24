@@ -18,6 +18,10 @@ weeks at a few hours a week.
 
 # PART 0 — PREREQUISITES: WHAT YOU MUST ALREADY KNOW
 
+> **📖 Full plain-English lesson: [PREREQUISITES.md](PREREQUISITES.md)** —
+> every concept below taught from zero with analogies and
+> check-yourself exercises. Read it first if any box feels shaky.
+
 Before starting anything below, check yourself against this list.
 **If you're a backend/web engineer, you already know most of it** —
 this section shows you exactly how your existing knowledge maps onto
