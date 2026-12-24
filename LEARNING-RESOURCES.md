@@ -3,6 +3,10 @@
 **Goal:** take an engineer who has never touched telephony and turn them
 into someone who can build, debug, and extend systems like `genz-ivr`.
 
+**Companion doc:** [CONCEPTS.md](CONCEPTS.md) — a plain-English
+encyclopedia of every telephony concept mentioned anywhere in this
+roadmap. When a term confuses you, look it up there first.
+
 This file is a *map*, not a course. Work through it in order — each
 stage unlocks the next. Expect roughly **4–8 weeks** at a few hours a
 week, depending on how deep you go.
@@ -75,6 +79,28 @@ boring — they're 90% of what people say in meetings.
   happen: INVITE, 100 Trying, 200 OK, ACK, RTP packets flowing.
 - In Wireshark: right-click an RTP packet → *Decode As → RTP*. Watch
   the DTMF events decode as "telephone-event".
+- Capture a second call to `9999` (echo) and compare — same signaling,
+  different dialplan outcome.
+
+### Go deeper on the call flow
+
+Once you've watched one call, learn to *read* any SIP trace:
+
+- Every request has a **branch** parameter — that's how retransmissions
+  and loops are detected.
+- `Via` headers = the return path (each proxy adds itself).
+- `From`/`To` tags = dialog identity. `Call-ID` + both tags = unique
+  call.
+- `CSeq` = ordering within a dialog (INVITE is 1, re-INVITE is 2...).
+- `Contact` = where to send *in-dialog* requests (BYE, ACK). This is
+  why FreeSWITCH's `ext-sip-ip` matters — it controls the Contact.
+- `Record-Route` = proxies that want to stay in the path insert
+  themselves here. We don't use it — that's why our ACK/BYE go
+  directly to FreeSWITCH.
+
+Practice: take the INVITE your `test_call.py` sends, change the port
+to `5080` (`--direct`), and diff the two Wireshark captures. One hop
+through Kamailio vs direct — you'll *see* what the proxy adds.
 
 ---
 
@@ -149,10 +175,15 @@ then extend beyond them:
 | **RFC 3261 (SIP), RFC 3550 (RTP), RFC 4733 (DTMF)** | the actual standards — dry but definitive |
 | **Kamailio docs** (kamailio.org) | the proxy's full config reference |
 | **Wireshark wiki** | protocol dissector docs |
+| **RFC 8866 (SDP)** | the media-negotiation spec — short and readable |
+| **Asterisk docs** (docs.asterisk.org) | the other big PBX — worth browsing even if you stay on FS |
+| **Twilio docs — SIP trunking** | how real carriers connect; best "production-shaped" SIP reference |
+| **WebRTC samples** (webrtc.github.io/samples) | if you go toward browser voice later |
 
 **Golden rule of docs:** the official docs are reference, not
-teaching. Read *this repo's* TUTORIAL.md first to learn the shape of
-things, then use official docs to look up specifics.
+teaching. Read *this repo's* TUTORIAL.md and CONCEPTS.md first to
+learn the shape of things, then use official docs to look up
+specifics.
 
 ---
 
@@ -161,17 +192,57 @@ things, then use official docs to look up specifics.
 Telephony/VoIP skills that compound:
 
 - **WebRTC** — voice/video in browsers (FreeSWITCH does this via
-  `mod_verto`)
+  `mod_verto`). If your team ever builds "call from the website"
+  features, this is it.
 - **Asterisk/FreePBX** — the other big PBX world; knowing both makes
-  you dangerous
+  you dangerous. Same concepts (dialplan, channels, AGI/ARI ≈ Lua/ESL),
+  different vocabulary.
 - **Kamailio deeper** — load balancing, RTP proxying (`rtpengine`),
-  fraud prevention — this is its own specialty
+  fraud prevention — this is its own specialty.
 - **Contact center concepts** — queues, agents, ACW, dispositions —
-  what "real" IVR deployments grow into
+  what "real" IVR deployments grow into.
 - **STIR/SHAKEN** — the caller-ID authentication framework carriers
-  now require
+  now require.
 - **SIP security** — TLS, SRTP, digest auth — currently our lab runs
-  wide open (fine for learning, never for production)
+  wide open (fine for learning, never for production).
+- **Recording & compliance** — call recording laws vary by country;
+  Ethiopia/EU rules differ. Know before you record real callers.
+- **Analytics on calls** — ESL events → warehouse → dashboards.
+  "Which questions do callers fail?" is a data question, not a
+  telephony one.
+
+### Adjacent skills that pay off immediately
+
+- **A scripting language for ESL** — Node.js or Python controlling
+  FreeSWITCH via Event Socket is *the* production pattern. Our
+  `debo_backend` IVR app is exactly this. ESL = commands in, events
+  out; learn it and you can build any call-flow logic without touching
+  dialplan XML.
+- **HTTP APIs from Lua** — `mod_curl` is already loaded; posting
+  answers to a webhook is 10 lines.
+- **Audio basics** — sample rates (8kHz phone vs 16k/48k web), mono vs
+  stereo, WAV vs MP3 vs Opus. Why our prompts are 8kHz WAV.
+- **Basic networking debugging** — `tcpdump`, `ss -ulnp`, reading a
+  pcap. When a call fails, *someone* has to look at the packets.
+
+---
+
+## Stage 6 — Capstone ideas (pick one)
+
+Once Level 2 in Stage 3 feels comfortable, build one of these — each
+is a real-world-shaped project:
+
+1. **Callback survey system** — IVR calls customers back, collects
+   satisfaction scores, posts to an API. (Outbound calls via
+   `originate`.)
+2. **Agent-assist demo** — caller hits IVR, presses "agent", gets
+   bridged to a registered softphone; screen-pop shows their answers.
+3. **Multilingual menu** — prompt in English/Amharic/Afaan Oromo,
+   language chosen by first keypress.
+4. **After-hours bot** — business-hours check → human queue during
+   work hours, full IVR + voicemail after.
+5. **ESL dashboard** — tiny web page showing live calls, answered/
+   hung-up events, and today's survey count — all fed by ESL events.
 
 ---
 
