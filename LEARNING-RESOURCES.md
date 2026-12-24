@@ -16,6 +16,65 @@ weeks at a few hours a week.
 
 ---
 
+# PART 0 — PREREQUISITES: WHAT YOU MUST ALREADY KNOW
+
+Before starting anything below, check yourself against this list.
+**If you're a backend/web engineer, you already know most of it** —
+this section shows you exactly how your existing knowledge maps onto
+telephony, so nothing feels alien.
+
+## The web-server analogy (read this first)
+
+You already run systems where a client sends a request, a server
+decides what to do, and a response comes back. VoIP is the same
+shape — the packets just have different names:
+
+| You already know (web/backend) | The telephony equivalent | What's different |
+|---|---|---|
+| HTTP request → response | **SIP** messages (INVITE → 200 OK → BYE) | SIP is a *conversation*, not one request/response — calls have state (dialogs), timers, retransmissions |
+| Reverse proxy (nginx/HAProxy) | **Kamailio** | Same job: receive requests, route them onward. Kamailio speaks SIP instead of HTTP |
+| Application server / route handler | **FreeSWITCH dialplan + Lua script** | Same job: "when X happens, do Y" — except it also moves audio |
+| `GET /api/orders` → handler | `destination_number=8000` → extension → Lua | Pattern-match on the "URL" (dialed number), then run logic |
+| HTTP status codes (200/404/500) | SIP response codes (100/180/200/404/486/500) | Nearly identical idea: 2xx success, 4xx caller error, 5xx server error |
+| TCP connection | SIP over UDP *or* TCP; **RTP** media stream | SIP rides UDP mostly; RTP is a separate continuous stream — like a WebSocket that only carries audio numbers |
+| Session / cookies | SIP **dialog** (Call-ID + From/To tags) | A "call" is a stateful conversation both sides must track symmetrically |
+| `localhost:3000` port | `5060` (SIP), `5080` (FS SIP), `8021` (ESL), RTP port range | Same concept — just memorize the four that matter here |
+| NAT / port forwarding | Same NAT — the #1 VoIP headache | Identical problem: private IPs can't be reached from the internet |
+| Webhook / callback | ESL events, `mod_curl`, `originate` | Same pattern: "tell my backend when something happens" |
+| JSON body | **SDP** (the audio negotiation part of SIP) | SDP is key-value text: "I'll send PCMU audio to this IP:port" |
+
+**The one genuinely new idea:** in web apps the request *contains*
+everything. In telephony, signaling (SIP) and media (RTP) are two
+separate conversations on two separate ports — like HTTP headers
+riding a different highway than the file download. Keep that split
+in your head and nothing else is strange.
+
+## The checklist
+
+You can start **right now** if you can do all of these:
+
+- [ ] Explain what an IP address and a port are (60-second answer)
+- [ ] Know TCP vs UDP at the "reliable vs fast" level
+- [ ] Know what NAT does and why it breaks peer-to-peer stuff
+- [ ] Have sent/received an HTTP request and read a response
+- [ ] Read basic XML without fear (`<tag attr="value">`)
+- [ ] Write a `^regex$` pattern or two
+- [ ] Use `cd`, `ls`, `cat`, `tail -f`, `docker ps`, `docker logs` without thinking
+- [ ] Have written ~20 lines of any scripting language (Lua will feel familiar)
+
+**If any box is unchecked:** Part B below is exactly the filler for
+it. None of these take more than a day each.
+
+## What you do NOT need to know yet
+
+- Anything about telephony history (PSTN, TDM, SS7 — nice trivia, not required)
+- Asterisk, FreePBX, 3CX, or any other PBX
+- WebRTC (that's a later stage)
+- Anything about SIP trunks/carriers (until Sprint 4 of AGRIX)
+- Linux sysadmin depth — `docker exec` + `tail -f` covers 95% of debugging
+
+---
+
 # PART A — THE BIG PICTURE (read once, ~30 min)
 
 Before any commands or jargon, understand the shape of the whole
