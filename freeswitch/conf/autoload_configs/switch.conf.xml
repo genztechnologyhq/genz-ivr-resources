@@ -1,0 +1,9 @@
+<configuration name="switch.conf" description="Core Configuration">
+  <settings>
+    <param name="rtp-start-port" value="$${rtp_start_port}"/>
+    <param name="rtp-end-port" value="$${rtp_end_port}"/>
+    <param name="max-sessions" value="200"/>
+    <param name="sessions-per-second" value="50"/>
+    <param name="loglevel" value="$${log_level}"/>
+  </settings>
+</configuration>

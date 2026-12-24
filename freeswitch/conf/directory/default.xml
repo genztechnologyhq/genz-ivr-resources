@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<include>
+  <domain name="$${sip_domain}">
+    <params>
+      <param name="dial-string" value="${sofia_contact(*/${dialed_user}@${dialed_domain})}"/>
+    </params>
+    <groups>
+      <group name="default">
+        <users>
+          <!-- No local users needed: phones register on Kamailio,
+               not on FreeSWITCH. -->
+        </users>
+      </group>
+    </groups>
+  </domain>
+</include>

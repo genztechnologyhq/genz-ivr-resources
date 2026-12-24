@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<include>
+  <language name="en" say-module="en" sound-prefix="$${sound_prefix}">
+    <phrases/>
+  </language>
+</include>

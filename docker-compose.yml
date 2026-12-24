@@ -1,0 +1,35 @@
+name: genz-ivr
+
+services:
+  kamailio:
+    build: ./kamailio
+    container_name: genz-kamailio
+    ports:
+      - "5060:5060/udp"
+      - "5060:5060/tcp"
+    depends_on:
+      - freeswitch
+    restart: unless-stopped
+
+  freeswitch:
+    build: ./freeswitch
+    container_name: genz-freeswitch
+    ports:
+      - "5080:5080/udp"
+      - "5080:5080/tcp"
+      - "8021:8021/tcp"          # ESL (fs_cli / external control)
+      - "16384-16484:16384-16484/udp"  # RTP media
+    volumes:
+      # Prompt audio -> sound_prefix/ivr/*.wav
+      - ./sounds:/usr/share/freeswitch/sounds/ivr
+      # Survey answers land here
+      - ./data:/data
+      # Lua scripts
+      - ./freeswitch/conf/scripts:/usr/share/freeswitch/scripts:ro
+    environment:
+      # 127.0.0.1 works when the softphone runs on THIS machine.
+      # For a phone on Wi-Fi / another PC, set FS_EXT_IP=<LAN IP>.
+      - FS_EXT_IP=${FS_EXT_IP:-127.0.0.1}
+      - SIP_DOMAIN=${SIP_DOMAIN:-ivr.lab}
+      - FS_LOG_LEVEL=${FS_LOG_LEVEL:-info}
+    restart: unless-stopped

@@ -1,0 +1,24 @@
+<include>
+  <!--
+    env-set pulls values from the container environment (set in
+    docker-compose.yml / entrypoint.sh). $${var} is FreeSWITCH's
+    variable syntax; env-set bridges OS env -> FS vars.
+  -->
+  <X-PRE-PROCESS cmd="env-set" data="sip_domain=$SIP_DOMAIN"/>
+  <X-PRE-PROCESS cmd="env-set" data="log_level=$FS_LOG_LEVEL"/>
+  <X-PRE-PROCESS cmd="env-set" data="internal_sip_ip=$INTERNAL_SIP_IP"/>
+  <X-PRE-PROCESS cmd="env-set" data="internal_rtp_ip=$INTERNAL_RTP_IP"/>
+  <X-PRE-PROCESS cmd="env-set" data="external_rtp_ip=$EXTERNAL_RTP_IP"/>
+  <X-PRE-PROCESS cmd="env-set" data="external_sip_ip=$EXTERNAL_SIP_IP"/>
+  <X-PRE-PROCESS cmd="env-set" data="rtp_start_port=$RTP_START_PORT"/>
+  <X-PRE-PROCESS cmd="env-set" data="rtp_end_port=$RTP_END_PORT"/>
+  <X-PRE-PROCESS cmd="env-set" data="sip_port=$SIP_PORT"/>
+  <X-PRE-PROCESS cmd="env-set" data="esl_password=$ESL_PASSWORD"/>
+
+  <!-- Where FreeSWITCH looks for sound files: playback("ivr/q1.wav")
+       resolves to /usr/share/freeswitch/sounds/ivr/q1.wav -->
+  <X-PRE-PROCESS cmd="set" data="sound_prefix=/usr/share/freeswitch/sounds"/>
+
+  <X-PRE-PROCESS cmd="set" data="global_codec_prefs=PCMU,PCMA,G722"/>
+  <X-PRE-PROCESS cmd="set" data="outbound_codec_prefs=PCMU,PCMA,G722"/>
+</include>

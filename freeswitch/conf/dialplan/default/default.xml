@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<include>
+  <context name="default">
+
+    <!-- 8000 — the Q&A IVR. Handoff to Lua: the script owns the
+         call from here (answer, prompts, digits, hangup). -->
+    <extension name="qa_ivr_8000">
+      <condition field="destination_number" expression="^8000$">
+        <action application="lua" data="ivr_qa.lua"/>
+      </condition>
+    </extension>
+
+    <!-- 9999 — echo test. If you hear yourself, SIP+RTP works. -->
+    <extension name="echo_9999">
+      <condition field="destination_number" expression="^9999$">
+        <action application="answer"/>
+        <action application="echo"/>
+      </condition>
+    </extension>
+
+    <!-- 100 — audio smoke test: plays a tone, hangs up. -->
+    <extension name="tone_100">
+      <condition field="destination_number" expression="^100$">
+        <action application="answer"/>
+        <action application="sleep" data="500"/>
+        <action application="playback" data="tone_stream://%(2000,4000,440,480);loops=1"/>
+        <action application="hangup"/>
+      </condition>
+    </extension>
+
+  </context>
+</include>
